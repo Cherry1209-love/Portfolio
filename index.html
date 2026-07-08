@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈玲 - 作品集</title>
+<style>
+/* === 基础样式 === */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+background-color: #ffffff;
+color: #333;
+line-height: 1.6;
+font-weight: 300;
+-webkit-font-smoothing: antialiased;
+}
+a {
+text-decoration: none;
+color: inherit;
+transition: color 0.3s ease;
+cursor: pointer;
+}
+a:hover {
+color: #007BFF;
+}
+/* === 布局容器 === */
+.container {
+display: flex;
+min-height: 100vh;
+}
+/* === 左侧导航栏 === */
+.sidebar {
+width: 280px;
+padding: 60px 40px;
+position: fixed;
+height: 100vh;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+background-color: #fff; /* 确保背景不透明 */
+z-index: 100;
+}
+/* 导航链接样式 */
+.nav-main-links {
+list-style: none;
+margin-bottom: 20px;
+}
+.nav-main-links li {
+margin-bottom: 10px;
+}
+.nav-main-links a {
+color: #999;
+font-size: 20px; 
+display: block;
+padding: 4px 0;
+font-weight: 400;
+}
+.nav-main-links a:hover,
+.nav-main-links a.active {
+color: #222;
+font-weight: 500;
+}
+.nav-project-links {
+list-style: none;
+}
+.nav-project-links li {
+margin-bottom: 8px;
+}
+.nav-project-links a {
+color: #999;
+font-size: 16px; 
+display: block;
+padding: 2px 0;
+cursor: pointer;
+}
+.nav-project-links a:hover,
+.nav-project-links a.active {
+color: #222;
+font-weight: 500;
+}
+.social-links {
+margin-top: 40px;
+display: flex;
+gap: 15px;
+font-size: 12px;
+color: #ccc;
+}
+/* === 右侧内容区 === */
+.content {
+flex-grow: 1;
+margin-left: 280px;
+padding: 60px 80px;
+max-width: 1200px;
+}
+/* === 通用页面样式 === */
+.page-header {
+text-align: center;
+margin-bottom: 60px;
+}
+.page-header h1 {
+font-size: 48px;
+font-weight: 300;
+margin-bottom: 20px;
+letter-spacing: -0.5px;
+}
+.page-header p {
+font-size: 18px;
+color: #999;
+max-width: 800px;
+margin: 0 auto;
+line-height: 1.8;
+}
+/* === 内容切换动画 === */
+.section {
+display: none;
+animation: fadeIn 0.5s ease-in-out;
+}
+.section.active {
+display: block;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* === About 页面特定样式 === */
+#about {
+text-align: center;
+}
+#about .profile-summary {
+font-size: 18px;
+color: #999;
+max-width: 900px;
+margin: 0 auto 30px auto;
+line-height: 1.8;
+}
+#about .contact-info {
+font-size: 16px;
+color: #666;
+margin-bottom: 40px;
+line-height: 1.8;
+}
+#about .skills-section, #about .experience-section {
+text-align: left;
+max-width: 900px;
+margin: 40px auto;
+}
+#about h2 {
+font-size: 28px;
+font-weight: 400;
+color: #222;
+margin-bottom: 20px;
+text-align: center;
+}
+#about ul {
+list-style: none;
+padding-left: 0;
+}
+#about ul li {
+font-size: 16px;
+color: #555;
+margin-bottom: 12px;
+line-height: 1.6;
+position: relative;
+padding-left: 20px;
+}
+#about ul li:before {
+content: "•";
+color: #007BFF;
+font-weight: bold;
+position: absolute;
+left: 0;
+}
+#about .job-item {
+margin-bottom: 30px;
+border-left: 2px solid #f0f0f0;
+padding-left: 20px;
+}
+#about .job-title {
+font-size: 18px;
+font-weight: 600;
+color: #222;
+margin-bottom: 5px;
+}
+#about .job-company {
+font-size: 16px;
+color: #666;
+margin-bottom: 5px;
+}
+#about .job-period {
+font-size: 14px;
+color: #999;
+margin-bottom: 10px;
+}
+/* === Projects 页面特定样式 (网格布局) === */
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 40px;
+}
+.project-item {
+cursor: pointer;
+}
+.project-item img {
+width: 100%;
+height: auto;
+display: block;
+margin-bottom: 15px;
+transition: opacity 0.3s ease;
+background-color: #f5f5f5;
+aspect-ratio: 4/3;
+object-fit: cover;
+}
+.project-item:hover img {
+opacity: 0.85;
+}
+.project-item h3 {
+font-size: 24px;
+font-weight: 300;
+text-align: center;
+color: #333;
+}
+/* === 单个项目详情页面样式 === */
+.project-detail-header {
+text-align: center;
+margin-bottom: 40px;
+}
+.project-detail-header h1 {
+font-size: 48px;
+font-weight: 300;
+margin-bottom: 20px;
+}
+.project-detail-description {
+font-size: 16px;
+color: #999;
+max-width: 800px;
+margin: 0 auto 60px auto;
+line-height: 1.8;
+text-align: center;
+}
+/* --- 主图详情页网格样式 --- */
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+width: 1040px;
+margin: 0 auto;
+gap: 20px;
+align-items: center;
+}
+.gallery-item {
+width: 100%;
+aspect-ratio: 1 / 1;
+overflow: hidden;
+background-color: #f5f5f5;
+border-radius: 4px;
+}
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transition: transform 0.3s ease;
+}
+.gallery-item:hover img {
+transform: scale(1.05);
+}
+.gallery-subtitle {
+grid-column: 1 / -1;
+text-align: center;
+font-size: 20px;
+font-weight: 500;
+color: #222;
+margin: 20px 0 10px 0;
+padding-bottom: 10px;
+border-bottom: 1px solid #eee;
+width: 100%;
+}
+/* === 海报详情页垂直流式布局样式 === */
+.gallery-vertical {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 1040px;
+margin: 0 auto;
+gap: 20px;
+padding-bottom: 40px;
+}
+.gallery-vertical img {
+width: 100%;
+height: auto;
+display: block;
+border-radius: 4px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+transition: opacity 0.3s ease;
+background-color: #f9f9f9;
+}
+.gallery-vertical img:hover {
+opacity: 0.95;
+}
+/* === 店铺装修双列布局样式 === */
+.gallery-two-columns {
+display: flex;
+flex-wrap: wrap;
+width: 1040px;
+margin: 0 auto;
+gap: 10px;
+padding-bottom: 40px;
+}
+.gallery-col-item {
+width: calc((1040px - 10px) / 2);
+flex-shrink: 0;
+margin-bottom: 10px;
+background-color: #f9f9f9;
+border-radius: 4px;
+overflow: hidden;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.gallery-col-item img {
+width: 100%;
+height: auto;
+display: block;
+transition: opacity 0.3s ease;
+}
+.gallery-col-item img:hover {
+opacity: 0.95;
+}
+/* 响应式调整 */
+@media (max-width: 1080px) {
+.gallery-grid, .gallery-vertical, .gallery-two-columns {
+width: 90%;
+}
+.gallery-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.gallery-col-item {
+width: calc((100% - 10px) / 2);
+}
+}
+@media (max-width: 768px) {
+.gallery-grid {
+grid-template-columns: 1fr;
+}
+.gallery-col-item {
+width: 100%;
+}
+}
+/* === 响应式设计 === */
+@media (max-width: 768px) {
+.container {
+flex-direction: column;
+}
+.sidebar {
+width: 100%;
+height: auto;
+position: relative;
+padding: 20px;
+flex-direction: row;
+align-items: center;
+justify-content: space-between;
+}
+.nav-main-links, .nav-project-links, .social-links {
+display: none;
+}
+/* 移动端简单处理：显示一个菜单按钮或简化导航 */
+.content {
+margin-left: 0;
+padding: 30px;
+}
+.page-header h1, .project-detail-header h1 {
+font-size: 36px;
+}
+.projects-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- 左侧导航栏 -->
+<div class="sidebar">
+<div>
+<!-- 主导航 -->
+<ul class="nav-main-links">
+<li><a href="#" class="nav-link" data-target="about">个人简介</a></li>
+</ul>
+<ul class="nav-project-links">
+<li><a href="#" class="nav-link project-link" data-target="wired">主图设计</a></li>
+<li><a href="#" class="nav-link project-link" data-target="electric-word">详情设计</a></li>
+<li><a href="#" class="nav-link project-link" data-target="brasilia-50">海报设计</a></li>
+<li><a href="#" class="nav-link project-link" data-target="kobe-bryant">平面设计</a></li>
+<li><a href="#" class="nav-link project-link" data-target="fast-company">包装设计</a></li>
+<li><a href="#" class="nav-link project-link" data-target="kevin-durant">店铺装修</a></li>
+<li><a href="#" class="nav-link project-link" data-target="maison-alice">独立站装修</a></li>
+<li><a href="#" class="nav-link project-link" data-target="insideout-sf">拍摄作品</a></li>
+</ul>
+</div>
+<div class="social-links">
+<span>声明:此网页仅为作品展示，图片已商用</span>
+</div>
+</div>
+<!-- 右侧内容区 -->
+<div class="content">
+<!-- 个人简介 -->
+<div id="about" class="section active">
+<div class="page-header">
+<h1>陈玲</h1>
+<p class="profile-summary">女 | 26岁 | 8年工作经验 | 求职意向：美工 | 期望城市：深圳</p>
+</div>
+<div class="contact-info">
+📧 1215475274@qq.com
+</div>
+<div class="skills-section">
+<h2>专业技能</h2>
+<ul>
+<li>精通Photoshop、Illustrator、CorelDRAW，Dreamweaver等设计软件，能够快速将创意转化为具有商业价值的设计作品。</li>
+<li>能够把握市场趋势和消费者需求，为产品设计提供有力支持，有效提升品牌形象和销量。</li>
+<li>具备从概念到成品全程管理项目的能力，擅长协调团队成员，确保项目按时完成。</li>
+<li>除了专注于电商和平面设计外，还涉足UI设计、包装设计等多个领域。</li>
+</ul>
+</div>
+<div class="experience-section">
+<h2>工作经历</h2>
+<div class="job-item">
+<div class="job-title">美工设计主管</div>
+<div class="job-company">深圳市隆和汇电子有限公司</div>
+<div class="job-period">2024.04 - 至今</div>
+<ul>
+<li>独立策划并设计国内外独立站的整体视觉风格与页面布局，负责各功能页面的UI设计及交互效果优化；参与产品上下架管理及相关数据维护。</li>
+<li>负责1688平台国内外店铺的整体装修设计，包括首页、详情页、活动页等视觉优化；持续进行产品图片的拍摄、精修与更新。</li>
+<li>新品包装盒的设计工作，包括结构设计、图案创意及印刷文件输出，以及展会样品室等所需物料。</li>
+<li>运营脸书、Tk等海外社交媒体平台，负责日常内容发布、粉丝互动与广告投放。</li>
+<li>工厂实拍素材采集工作，完成视频剪辑与后期制作，产出用于宣传、展示及推广的视频内容。</li>
+</ul>
+</div>
+<div class="job-item">
+<div class="job-title">美工</div>
+<div class="job-company">深圳市微尘电子有限公司</div>
+<div class="job-period">2023.11 - 2024.04</div>
+<ul>
+<li>负责日常产品拍摄、图片精修及制图工作，确保所有产品图片达到高质量标准，并根据电商平台要求进行优化后上传链接，提升产品的视觉吸引力和销售转化率。</li>
+<li>回复客户信息。</li>
+<li>商品信息更新、库存管理、订单处理等。</li>
+</ul>
+</div>
+<div class="job-item">
+<div class="job-title">跟单文员</div>
+<div class="job-company">广东蕾琪化妆品有限公司</div>
+<div class="job-period">2022.02 - 2023.10</div>
+<ul>
+<li>BOM表管理及ERP系统维护</li>
+<li>样品与包材/成品库存管理</li>
+<li>产品开发与生产协同，样品打样跟踪</li>
+<li>成本核算与采购支持</li>
+</ul>
+</div>
+<div class="job-item">
+<div class="job-title">平面设计</div>
+<div class="job-company">广东龙泰实业有限公司</div>
+<div class="job-period">2019.09 - 2021.11</div>
+<ul>
+<li>负责阿里巴巴国际站的产品详情页主图设计、店铺整体装修、促销海报及广告视觉创意与制作</li>
+<li>客户定制化包装设计与文案排版</li>
+<li>企业自有产品包装平面设计与排版</li>
+</ul>
+</div>
+</div>
+<div class="experience-section">
+<h2>教育经历</h2>
+<div class="job-item">
+<div class="job-title">电子商务 (扩招全日制大专)</div>
+<div class="job-company">汕头职业技术学院</div>
+<div class="job-period">2020 - 2023</div>
+</div>
+</div>
+</div>
+
+<!-- 1. 主图设计详情 -->
+<div id="wired" class="section">
+<div class="project-detail-header">
+<h1>主图设计</h1>
+<p class="project-detail-description">电商产品主图设计案例，突出产品卖点，提升点击转化率。</p>
+</div>
+<div class="gallery-grid">
+<!-- 第一组 -->
+<div class="gallery-item"><img src="images/sam.jpg" alt="主图作品 1"></div>
+<div class="gallery-item"><img src="images/oppo.jpg" alt="主图作品 2"></div>
+<div class="gallery-item"><img src="images/xiaomi.jpg" alt="主图作品 3"></div>
+<div class="gallery-item"><img src="images/erji.jpg" alt="主图作品 4 "></div>
+<div class="gallery-item"><img src="images/tab.jpg" alt="主图作品 5"></div>
+<div class="gallery-item"><img src="images/bijiben.jpg" alt="主图作品 6"></div>
+<div class="gallery-subtitle">国外部分主图</div>
+<!-- 第二组 -->
+<div class="gallery-item"><img src="images/zhutu1.jpg" alt="主图作品 7"></div>
+<div class="gallery-item"><img src="images/zhutu2.jpg" alt="主图作品 8"></div>
+<div class="gallery-item"><img src="images/zhutu3.jpg" alt="主图作品 9"></div>
+<div class="gallery-item"><img src="images/zhutu4.jpg" alt="主图作品 10"></div>
+<div class="gallery-item"><img src="images/zhutu5.jpg" alt="主图作品 11"></div>
+<div class="gallery-item"><img src="images/zhutu6.jpg" alt="主图作品 12"></div>
+<div class="gallery-subtitle">国内部分主图</div>
+<!-- 第三组 -->
+<div class="gallery-item"><img src="images/zhutu7.jpg"></div>
+<div class="gallery-item"><img src="images/zhutu8.jpg"></div>
+<div class="gallery-item"><img src="images/zhutu9.jpg"></div>
+</div>
+</div>
+<!-- 2. 详情设计 -->
+<div id="electric-word" class="section">
+<div class="project-detail-header">
+<h1>详情设计</h1>
+<p class="project-detail-description">电商详情页设计案例，逻辑清晰，视觉美观，有效提升转化率。</p>
+</div>
+<!-- 双列图片容器 -->
+<div class="gallery-two-columns">
+<!-- 第 1 张 -->
+<div class="gallery-col-item">
+<img src="images/xiangqing1.jpg" alt="详情设计作品 1">
+</div>
+<!-- 第 2 张 -->
+<div class="gallery-col-item">
+<img src="images/xiangqing2.jpg" alt="详情设计作品 2">
+</div>
+<!-- 第 3 张 -->
+<div class="gallery-col-item">
+<img src="images/xiangqing3.jpg" alt="详情设计作品 3">
+</div>
+<!-- 第 4 张 -->
+<div class="gallery-col-item">
+<img src="images/xiangqing4.jpg" alt="详情设计作品 4">
+</div>
+</div>
+</div>
+<!-- 3. 海报设计详情 -->
+<div id="brasilia-50" class="section">
+<div class="project-detail-header">
+<h1>海报设计</h1>
+<p class="project-detail-description">品牌宣传、形象海报及创意视觉合成作品。</p>
+</div>
+<div class="gallery-vertical">
+<img src="images/haibao1.jpg" alt="海报作品 1">
+<img src="images/haibao2.jpg" alt="海报作品 2">
+<img src="images/haibao3.jpg" alt="海报作品 3">
+<img src="images/haibao4.jpg" alt="海报作品 4">
+<img src="images/haibao5.jpg" alt="海报作品 5">
+<img src="images/haibao6.jpg" alt="海报作品 6">
+<img src="images/haibao7.jpg" alt="海报作品 7">
+<img src="images/haibao8.jpg" alt="海报作品 8">
+<img src="images/haibao9.jpg" alt="海报作品 9">
+<img src="images/haibao10.jpg" alt="海报作品 10">
+<img src="images/haibao11.jpg" alt="海报作品 11">
+<img src="images/haibao12.jpg" alt="海报作品 12">
+<img src="images/haibao13.jpg" alt="海报作品 13">
+<img src="images/haibao14.jpg" alt="海报作品 14">
+<img src="images/haibao15.jpg" alt="海报作品 15">
+<img src="images/haibao16.jpg" alt="海报作品 16">
+</div>
+</div>
+<!-- 4. 平面设计详情 -->
+<div id="kobe-bryant" class="section">
+<div class="project-detail-header">
+<h1>平面设计</h1>
+<p class="project-detail-description">画册、折页、Logo等平面物料设计展示。</p>
+</div>
+<!-- 第一部分：画册、折页-->
+<div class="gallery-subtitle">部分画册、折页设计</div>
+<div class="gallery-two-columns">
+<!-- 第 1 张 -->
+<div class="gallery-col-item">
+<img src="images/zheye1.jpg" alt="画册折页作品 1">
+</div>
+<!-- 第 2 张 -->
+<div class="gallery-col-item">
+<img src="images/zheye2.jpg" alt="画册折页作品 2">
+</div>
+<!-- 第 3 张 -->
+<div class="gallery-col-item">
+<img src="images/huace1.jpg" alt="画册折页作品 3">
+</div>
+<!-- 第 4 张 -->
+<div class="gallery-col-item">
+<img src="images/huace2.jpg" alt="画册折页作品 4">
+</div>
+</div>
+<!-- 第二部分：Logo设计 (三列布局，9张图) -->
+<div class="gallery-subtitle" style="margin-top: 60px;">部分Logo设计</div>
+<div class="gallery-grid">
+<!-- 第 1 张 -->
+<div class="gallery-item"><img src="images/logo1.jpg" alt="Logo作品 1"></div>
+<!-- 第 2 张 -->
+<div class="gallery-item"><img src="images/logo2.jpg" alt="Logo作品 2"></div>
+<!-- 第 3 张 -->
+<div class="gallery-item"><img src="images/logo3.jpg" alt="Logo作品 3"></div>
+<!-- 第 4 张 -->
+<div class="gallery-item"><img src="images/logo4.jpg" alt="Logo作品 4"></div>
+<!-- 第 5 张 -->
+<div class="gallery-item"><img src="images/logo5.jpg" alt="Logo作品 5"></div>
+<!-- 第 6 张 -->
+<div class="gallery-item"><img src="images/logo6.jpg" alt="Logo作品 6"></div>
+</div>
+</div>
+<!-- 5. 包装设计详情 -->
+<div id="fast-company" class="section">
+<div class="project-detail-header">
+<h1>包装设计</h1>
+<p class="project-detail-description">产品包装结构设计、图案创意及印刷文件输出案例。</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-subtitle">近期部分包装盒设计</div>
+<!-- 示例图片 1 -->
+<div class="gallery-item"><img src="images/baozhuanghe1.jpg" alt="包装设计作品 1"></div>
+<!-- 示例图片 2 -->
+<div class="gallery-item"><img src="images/baozhuanghe2.jpg" alt="包装设计作品 2"></div>
+<!-- 示例图片 3 -->
+<div class="gallery-item"><img src="images/baozhuanghe3.jpg" alt="包装设计作品 3"></div>
+<!-- 示例图片 4 -->
+<div class="gallery-item"><img src="images/baozhuanghe4.jpg" alt="包装设计作品 4"></div>
+<!-- 示例图片 5 -->
+<div class="gallery-item"><img src="images/baozhuanghe5.jpg" alt="包装设计作品 5"></div>
+<!-- 示例图片 6 -->
+<div class="gallery-item"><img src="images/baozhuanghe6.jpg" alt="包装设计作品 6"></div>
+</div>
+<div class="gallery-subtitle" style="margin-top: 40px;">往期部分包装设计</div>
+<div class="gallery-two-columns">
+<!-- 第 1 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang1.jpg" alt="1">
+</div>
+<!-- 第 2 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang2.jpg" alt="2">
+</div>
+<!-- 第 3 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang3.jpg" alt="3">
+</div>
+<!-- 第 4 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang4.jpg" alt="4">
+</div>
+<!-- 第 5 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang5.jpg" alt="5">
+</div>
+<!-- 第 6 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang6.jpg" alt="6">
+</div>
+<!-- 第 7 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang7.jpg" alt="7">
+</div>
+<!-- 第 8 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang8.jpg" alt="8">
+</div>
+<!-- 第 9 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang9.jpg" alt="9">
+</div>
+<!-- 第 10 张 -->
+<div class="gallery-col-item">
+<img src="images/baozhuang10.jpg" alt="10">
+</div>
+</div>
+</div>
+<!-- 6. 店铺装修详情 -->
+<div id="kevin-durant" class="section">
+<div class="project-detail-header">
+<h1>店铺装修</h1>
+<p class="project-detail-description">平台店铺整体视觉风格策划与装修。</p>
+</div>
+<div class="gallery-two-columns">
+<!-- 第一行 -->
+<div class="gallery-col-item">
+<img src="images/shenzhenguowai.jpeg" alt="店铺装修示例 1">
+</div>
+<div class="gallery-col-item">
+<img src="images/guangzhoulonghe.jpeg" alt="店铺装修示例 2">
+</div>
+<!-- 第二行 -->
+<div class="gallery-col-item">
+<img src="images/shenzhenguonei.jpeg" alt="店铺装修示例 3">
+</div>
+<div class="gallery-col-item">
+<img src="images/dongguanhaoxi.jpg" alt="店铺装修示例 4">
+</div>
+</div>
+</div>
+<!-- 7. 独立站装修详情 -->
+<div id="maison-alice" class="section">
+<div class="project-detail-header">
+<h1>独立站装修</h1>
+<p class="project-detail-description">海外独立站的页面布局、UI设计及用户体验优化。</p>
+</div>
+<img src="images/dulizhan.jpg" alt="独立站装修详情" class="project-detail-image" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+</div>
+<!-- 8. 拍摄作品详情 -->
+<div id="insideout-sf" class="section">
+<div class="project-detail-header">
+<h1>拍摄作品</h1>
+<p class="project-detail-description">产品静物拍摄、场景搭建及商业摄影作品展示。</p>
+</div>
+<div class="gallery-grid">
+<!-- 第 1 张 -->
+<div class="gallery-item"><img src="images/1.jpg" alt="拍摄作品 1"></div>
+<!-- 第 2 张 -->
+<div class="gallery-item"><img src="images/2.jpg" alt="拍摄作品 2"></div>
+<!-- 第 3 张 -->
+<div class="gallery-item"><img src="images/3.jpg" alt="拍摄作品 3"></div>
+<!-- 第 4 张 -->
+<div class="gallery-item"><img src="images/4.jpg" alt="拍摄作品 4"></div>
+<!-- 第 5 张 -->
+<div class="gallery-item"><img src="images/5.jpg" alt="拍摄作品 5"></div>
+<!-- 第 6 张 -->
+<div class="gallery-item"><img src="images/6.jpg" alt="拍摄作品 6"></div>
+<!-- 第 7 张 -->
+<div class="gallery-item"><img src="images/7.jpg" alt="拍摄作品 7"></div>
+<!-- 第 8 张 -->
+<div class="gallery-item"><img src="images/8.jpg" alt="拍摄作品 8"></div>
+<!-- 第 9 张 -->
+<div class="gallery-item"><img src="images/9.jpg" alt="拍摄作品 9"></div>
+<!-- 第 10 张 -->
+<div class="gallery-item"><img src="images/10.jpg" alt="拍摄作品 10"></div>
+<!-- 第 11 张 -->
+<div class="gallery-item"><img src="images/11.jpg" alt="拍摄作品 11"></div>
+<!-- 第 12 张 -->
+<div class="gallery-item"><img src="images/12.jpg" alt="拍摄作品 12"></div>
+<!-- 第 13 张 -->
+<div class="gallery-item"><img src="images/13.jpg" alt="拍摄作品 13"></div>
+<!-- 第 14 张 -->
+<div class="gallery-item"><img src="images/14.jpg" alt="拍摄作品 14"></div>
+<!-- 第 15 张 -->
+<div class="gallery-item"><img src="images/15.jpg" alt="拍摄作品 15"></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+const mainNavLinks = document.querySelectorAll('.nav-main-links a');
+const projectNavLinks = document.querySelectorAll('.nav-project-links a');
+const sections = document.querySelectorAll('.section');
+const projectItems = document.querySelectorAll('.project-item');
+
+function showSection(targetId) {
+mainNavLinks.forEach(link => link.classList.remove('active'));
+projectNavLinks.forEach(link => link.classList.remove('active'));
+sections.forEach(section => section.classList.remove('active'));
+
+const targetSection = document.getElementById(targetId);
+if (targetSection) {
+targetSection.classList.add('active');
+}
+
+// 逻辑微调：由于删除了 projects-overview，点击具体项目时，不再需要高亮那个不存在的总览页
+if (targetId === 'about') {
+const activeLink = document.querySelector(`.nav-main-links a[data-target="${targetId}"]`);
+if(activeLink) activeLink.classList.add('active');
+} else {
+// 对于所有项目页，可以选择高亮对应的项目链接
+const activeProjectLink = document.querySelector(`.nav-project-links a[data-target="${targetId}"]`);
+if(activeProjectLink) activeProjectLink.classList.add('active');
+}
+
+window.scrollTo(0, 0);
+}
+
+mainNavLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('data-target');
+showSection(targetId);
+});
+});
+
+projectNavLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('data-target');
+showSection(targetId);
+});
+});
+
+projectItems.forEach(item => {
+item.addEventListener('click', function() {
+const targetId = this.getAttribute('data-target');
+showSection(targetId);
+});
+});
+
+// 初始化显示 About
+showSection('about');
+</script>
+</body>
+</html>
